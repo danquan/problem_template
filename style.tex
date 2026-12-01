@@ -43,6 +43,25 @@
 \definecolor{samplecolor}{HTML}{80e0ff}
 % \definecolor{samplecolor}{HTML}{43fa83}
 
+% ===== Watermark logo =====
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+% Giá trị mặc định, main.tex có thể ghi đè bằng cách định nghĩa trước \input{style.tex}
+\providecommand{\WatermarkWidth}{0.55\paperwidth}
+\providecommand{\WatermarkOpacity}{0.10}
+
+% Chỉ bật watermark nếu main.tex có định nghĩa \WatermarkLogo
+\AtBeginDocument{%
+  \ifdefined\WatermarkLogo
+    \AddToShipoutPictureBG{%
+      \begin{tikzpicture}[remember picture, overlay]
+        \node[opacity=\WatermarkOpacity] at (current page.center)
+          {\includegraphics[width=\WatermarkWidth]{\WatermarkLogo}};
+      \end{tikzpicture}%
+    }%
+  \fi
+}
 % \setlength{\extrarowheight}{4pt} % tăng đệm trên/dưới cho toàn bộ bảng
 \renewcommand{\arraystretch}{1.25}
 \setlength{\tabcolsep}{6pt}
